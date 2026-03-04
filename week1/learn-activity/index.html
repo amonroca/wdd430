@@ -1,0 +1,52 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Activity</title>
+</head>
+
+<body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/jsx">
+        const app = document.getElementById('app');
+
+        function Header(props) {
+            return <h1>{props.title}</h1>;
+        }
+
+        function HomePage() {
+            const names = ['Alice', 'Bob', 'Charlie'];
+            const [likeCount, setLikeCount] = React.useState(0);
+
+            function handleClick() {
+                setLikeCount(likeCount + 1);
+            }
+
+            return (
+                <div>
+                    <Header title="Develop. Preview. Ship. 🚀" />
+                    <p>Welcome to the homepage!</p>
+                    <ul>
+                        {names.map((name, index) => (
+                            <li key={index}>{name}</li>
+                        ))}
+                    </ul>
+                    <button onClick={handleClick}>Like({likeCount})</button>
+                </div>
+            );
+        }
+        // const heading = document.createElement('h1');
+        // const text = 'Develop. Preview. Ship. 🚀';
+        // const headingContent = document.createTextNode(text);
+        // heading.appendChild(headingContent);
+        // app.appendChild(heading);
+        const root = ReactDOM.createRoot(app);
+        root.render(<HomePage />);
+    </script>
+</body>
+
+</html>
